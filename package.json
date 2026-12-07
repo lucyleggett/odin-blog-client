@@ -1,0 +1,46 @@
+{
+  "name": "odin-inventory-app",
+  "type": "commonjs",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "build": "npx prisma generate",
+    "start": "node app.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prisma": "prisma --config config/prisma7.config.js"
+  },
+  "prisma": {
+    "config": "config/prisma7.config.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lucyleggett/odin-inventory-app.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/lucyleggett/odin-inventory-app/issues"
+  },
+  "homepage": "https://github.com/lucyleggett/odin-inventory-app#readme",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.0",
+    "prisma": "^7.10.1",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "@quixo3/prisma-session-store": "^3.1.21",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "express-validator": "^7.3.2",
+    "multer": "^2.5.0",
+    "multer-storage-cloudinary": "^4.0.0",
+    "p-limit": "^3.1.0",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "pg": "^8.23.1"
+  }
+}

@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Session {
+  id        String   @id
+  sid       String   @unique
+  data      String
+  expiresAt DateTime
+}
+
+model User {
+  id                 Int      @id @default(autoincrement())
+  username           String   @unique
+  password           String
+  email              String   @unique
+  surname            String
+  firstName          String
+  maxUploadSizeBytes Int      @default(10000000)
+  files              File[]
+  folders            Folder[]
+}
+
+model File {
+  id           String   @id
+  name         String
+  uploadedAt   DateTime @default(now())
+  userId       Int
+  storageKey   String
+  url          String
+  sizeBytes    Int
+  resourceType String
+  fileType     String
+  author       User     @relation(fields: [userId], references: [id])
+  folder       Folder?  @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  folderId     Int?
+}
+
+model Folder {
+  id           Int      @id @default(autoincrement())
+  name         String   @default("Untitled")
+  createdAt    DateTime @default(now())
+  userId       Int
+  author       User     @relation(fields: [userId], references: [id])
+  files        File[]
+  parentFolder Folder?  @relation("FolderHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
+  folders      Folder[] @relation("FolderHierarchy")
+  parentId     Int?
+}
